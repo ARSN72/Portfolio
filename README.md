@@ -16,6 +16,7 @@ Serve the repository root with a static HTTP server. If Python is installed, run
 
 ## Update the portfolio
 
+- When changing `styles.css`, `terminal-shell.js`, or `script.js`, update that file’s `?v=` value in `index.html` so browsers and Cloudflare fetch the new version.
 - Edit the projects, experience, skills, certifications, writing, and contact details in `index.html`. Use each project card's `data-category` to assign its filters. Categories can be separated by spaces.
 - Keep the full Markdown profile in `index.md` and the short link directory in `llms.txt` in sync when portfolio facts or links change.
 - Edit `resume.html` and print it to PDF (A4, headers and footers off). Save it as `CV_ArshanMansuri.pdf` to update the download in both views.
