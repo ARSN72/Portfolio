@@ -1,0 +1,18 @@
+# Arshan Mansuri
+
+> Arshan Mansuri is a Security & Testing Engineer Intern at Walkover in Indore, India. This portfolio covers his work in security, networking, and cloud, along with his Android and AR projects.
+
+## Portfolio
+
+- [Portfolio in Markdown](https://arsn.ionxtech.in/index.md): Full profile with experience, projects, skills, credentials, and writing.
+- [Terminal portfolio](https://arsn.ionxtech.in/): Interactive homepage. Run `help` for commands.
+- [Graphical portfolio](https://arsn.ionxtech.in/?view=gui): Project filter and contact form.
+- [Resume](https://arsn.ionxtech.in/CV_ArshanMansuri.pdf): Downloadable PDF with selected roles and projects.
+
+## Work and contact
+
+- [LinkedIn](https://www.linkedin.com/in/arshanmansuri): Professional profile.
+- [GitHub](https://github.com/ARSN72): Code and projects.
+- [Google Play developer page](https://play.google.com/store/apps/dev?id=7560384465492062321): Published Android apps.
+- [FileBinder on Medium](https://medium.com/@arsnishere/filebinder-a-innovation-in-cybersecurity-011f7f2f1b9d): Article about the FileBinder project.
+- [Email](mailto:arsnishere@gmail.com): Contact Arshan.
