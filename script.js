@@ -591,7 +591,13 @@ function setupTerminal(autopilotController) {
     output.append(entry);
   }
 
+  function syncInputHeight() {
+    input.style.height = 'auto';
+    input.style.height = input.scrollHeight + 'px';
+  }
+
   function revealPrompt() {
+    syncInputHeight();
     screen.scrollTop = screen.scrollHeight;
   }
 
@@ -711,6 +717,7 @@ function setupTerminal(autopilotController) {
       const nextCursor = tokenStart + encoded.length + trailing.length;
       input.value = updated;
       input.setSelectionRange(nextCursor, nextCursor);
+      syncInputHeight();
     };
 
     if (candidates.length === 1) {
@@ -780,7 +787,10 @@ function setupTerminal(autopilotController) {
       : Math.min(history.length, historyIndex + 1);
     input.value = history[historyIndex] ?? draft;
     input.setSelectionRange(input.value.length, input.value.length);
+    syncInputHeight();
   });
+
+  input.addEventListener('input', syncInputHeight);
 
   cli.addEventListener('click', (event) => {
     const command = event.target.closest('[data-command]')?.dataset.command;
@@ -997,6 +1007,7 @@ function setupTerminal(autopilotController) {
       if (!autopilotRunning) return false;
       input.value += ch;
       input.setSelectionRange(input.value.length, input.value.length);
+      revealPrompt();
       const baseDelay = /[.,?!]/.test(ch) ? 240 : 85;
       if (!(await waitAuto(baseDelay + Math.floor(Math.random() * 60)))) return false;
     }
@@ -1140,8 +1151,8 @@ function setupTerminal(autopilotController) {
     if (matrixReadout) matrixReadout.replaceChildren();
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const width = window.innerWidth;
-    const height = window.innerHeight;
+    const width = matrixOverlay.clientWidth || window.innerWidth;
+    const height = matrixOverlay.clientHeight || window.innerHeight;
     matrixCanvas.width = Math.floor(width * dpr);
     matrixCanvas.height = Math.floor(height * dpr);
     context.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1382,6 +1393,7 @@ function setupTerminal(autopilotController) {
     if (autopilotTyping) {
       input.value = '';
       autopilotTyping = false;
+      syncInputHeight();
     }
     overlaySkull?.unmount();
     overlaySkull = null;
