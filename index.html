@@ -23,10 +23,16 @@
     const requestedView = new URLSearchParams(location.search).get('view');
     const guiSection = /^#(home|projects|experience|skills|about|certifications|writing|blog|contact)$/.test(location.hash);
     document.documentElement.dataset.view = requestedView === 'gui' || (!requestedView && guiSection) ? 'gui' : 'cli';
+    try {
+      if (sessionStorage.getItem('arsn_autopilot') === '1') {
+        document.documentElement.classList.add('auto-fullscreen');
+      }
+    } catch {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=d6cb933a40ee">
-  <script src="terminal-shell.js?v=fbadf427a92a" defer></script>
-  <script src="script.js?v=22332f5ce5e9" defer></script>
+  <link rel="stylesheet" href="styles.css?v=486d7aa2c6b0">
+  <script src="binary-skull.js?v=68dec830476d" defer></script>
+  <script src="terminal-shell.js?v=5f4697dc74b8" defer></script>
+  <script src="script.js?v=ab275440f7fb" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -352,22 +358,9 @@
       <div id="terminal-boot" class="terminal-boot">
         <ul id="boot-log" class="boot-log" role="log" aria-label="Terminal startup"></ul>
         <div id="boot-content" class="boot-content" hidden>
-          <pre class="boot-art" aria-hidden="true">
-        .----------------------.
-     .--'  .  .  .              '--.
-     |  .------------------------.  |
-     |  |                        |  |
-     |  |     \                  |  |
-     |  |      \                 |  |
-     |  |       &gt;     ______     |  |
-     |  |      /                 |  |
-     |  |     /                  |  |
-     |  |                        |  |
-     |  '------------------------'  |
-     '------------.    .------------'
-                  |    |
-               .--'    '--.
-               '----------'</pre>
+          <div class="binary-skull-stage">
+            <pre id="binary-skull-art" class="binary-skull-art" aria-label="Animated binary skull"></pre>
+          </div>
           <div class="boot-info">
             <h2>Visitor session</h2>
             <dl id="boot-readout" class="boot-readout"></dl>
@@ -375,8 +368,8 @@
               <progress id="boot-progress" value="0" aria-label="Startup progress"></progress>
             </div>
             <div id="boot-network" class="session-network boot-pending"></div>
+            <button id="continue-terminal" class="boot-continue boot-pending" type="button" disabled><span class="boot-prompt-sigil" aria-hidden="true">&gt;</span> Press any key to continue<span class="boot-cursor" aria-hidden="true">_</span></button>
           </div>
-          <button id="continue-terminal" class="boot-continue boot-pending" type="button" disabled>Continue to terminal <span aria-hidden="true">↵</span></button>
         </div>
       </div>
       <div id="terminal-window" class="terminal-window" hidden>
@@ -455,7 +448,25 @@
           </form>
         </div>
       </div>
-      <p id="terminal-hint" class="terminal-hint" hidden><button class="terminal-link" type="button" data-command="help">help</button> for commands <span>·</span> <kbd>Tab</kbd> to complete <span>·</span> <kbd>↑</kbd> <kbd>↓</kbd> for history <span>·</span> <kbd>Esc</kbd> for navigation</p>
+      <p id="terminal-hint" class="terminal-hint" hidden><button class="terminal-link" type="button" data-command="help">help</button> for commands <span>·</span> <kbd>Tab</kbd> to complete <span>·</span> <kbd>↑</kbd> <kbd>↓</kbd> for history <span>·</span> <kbd>PgUp</kbd> <kbd>PgDn</kbd> to scroll <span>·</span> <kbd>Esc</kbd> for navigation</p>
+      <div id="skull-overlay" class="skull-overlay" hidden>
+        <div class="binary-skull-stage skull-overlay-stage">
+          <pre id="skull-overlay-art" class="binary-skull-art" aria-label="Animated binary skull"></pre>
+        </div>
+      </div>
+      <div id="matrix-overlay" class="skull-overlay matrix-overlay" hidden>
+        <canvas id="matrix-canvas" class="matrix-canvas" aria-hidden="true"></canvas>
+        <div class="matrix-hud">
+          <p id="matrix-banner" class="matrix-banner" aria-live="off"></p>
+          <dl id="matrix-readout" class="boot-readout matrix-readout"></dl>
+        </div>
+      </div>
+      <div id="slang-overlay" class="skull-overlay slang-overlay" hidden>
+        <div class="slang-card">
+          <p id="slang-tag" class="slang-tag"></p>
+          <p id="slang-text" class="slang-text"></p>
+        </div>
+      </div>
     </section>
   </main>
 

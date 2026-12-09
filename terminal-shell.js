@@ -62,6 +62,7 @@ function createTerminalShell({ files: initialFiles, host, system, uptime }) {
   let cwd = home;
 
   function resolvePath(path) {
+    if (!path) throw new Error("'': No such file or directory");
     if (path === '~' || path.startsWith('~/')) path = home + path.slice(1);
     const segments = [];
     for (const part of (path.startsWith('/') ? path : cwd + '/' + path).split('/')) {
@@ -276,8 +277,22 @@ function createTerminalShell({ files: initialFiles, host, system, uptime }) {
     return '';
   }
 
+  function completePath(partial = '') {
+    if (partial === '~') return ['~/'];
+    const slash = partial.lastIndexOf('/');
+    const dirPrefix = slash === -1 ? '' : partial.slice(0, slash + 1);
+    const namePrefix = slash === -1 ? partial : partial.slice(slash + 1);
+    const dirPath = dirPrefix === '' ? cwd : resolvePath(dirPrefix === '/' ? '/' : dirPrefix.slice(0, -1));
+    if (!directories.has(dirPath)) return [];
+    const includeHidden = namePrefix.startsWith('.');
+    return children(dirPath, includeHidden)
+      .filter((entry) => basename(entry).startsWith(namePrefix))
+      .map((entry) => dirPrefix + basename(entry) + (directories.has(entry) ? '/' : ''));
+  }
+
   return {
     commands,
+    completePath,
     location: () => cwd === home || cwd.startsWith(home + '/') ? '~' + cwd.slice(home.length) : cwd,
     execute({ stages, redirect }, extraCommands) {
       let result = '';

@@ -2,7 +2,7 @@
 
 The portfolio opens in command-line mode at `/` or `?view=cli`. The graphical view is available at `?view=gui`. Both views read the content in `index.html`.
 
-The terminal opens with startup messages followed by a browser device readout. Choose **Continue to terminal**, then run `help` to see the commands or `gui` to open the graphical view. Tab completes commands and keeps focus at the prompt. Esc moves focus to the view switch.
+The terminal opens with startup messages followed by a browser device readout. Press any key (or select the prompt line below the coordinates) to continue, then run `help` to see the commands or `gui` to open the graphical view. Tab completes commands, categories, and file paths while keeping focus at the prompt. PageUp/PageDown (or Shift+↑/↓) scroll terminal output. Esc moves focus to the view switch.
 
 The terminal includes a browser-local filesystem. Try `ls`, `cd /tmp`, `cat ~/projects.txt | grep -i android`, or `echo "hello" > note.txt`. Files created or changed in the shell last for the current page session. `about` and `whoami` show an ASCII portrait. The aliases `arsn`, `arshan`, and `ar$n` run `whoami` in any letter case.
 
@@ -16,7 +16,7 @@ Serve the repository root with a static HTTP server. If Python is installed, run
 
 ## Update the portfolio
 
-- When changing `styles.css`, `terminal-shell.js`, or `script.js`, update that file’s `?v=` value in `index.html` so browsers and Cloudflare fetch the new version.
+- When changing `styles.css`, `binary-skull.js`, `terminal-shell.js`, or `script.js`, update that file’s `?v=` value in `index.html` so browsers and Cloudflare fetch the new version.
 - Edit the projects, experience, skills, certifications, writing, and contact details in `index.html`. Use each project card's `data-category` to assign its filters. Categories can be separated by spaces.
 - Keep the full Markdown profile in `index.md` and the short link directory in `llms.txt` in sync when portfolio facts or links change.
 - Edit `resume.html` and print it to PDF (A4, headers and footers off). Save it as `CV_ArshanMansuri.pdf` to update the download in both views.
